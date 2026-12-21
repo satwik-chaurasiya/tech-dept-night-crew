@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "description": "Baseline candidate generated from a code-first Omega agent.",
+      "id": "tech-debt-night-crew-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "tech-debt-night-crew",
+            "bundleId": "tech-debt-night-crew-framework",
+            "role": "baseline"
+          }
+        }
+      },
+      "spec": "../agents/tech-debt-night-crew.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedScenarios": 0,
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "evalSuites": [
+    "../evals/tech-debt-night-crew-framework-tech-debt-night-crew-agent-eval.json"
+  ],
+  "id": "tech-debt-night-crew-framework-tech-debt-night-crew-agent-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "tech-debt-night-crew",
+        "bundleId": "tech-debt-night-crew-framework",
+        "optimizer": "agent"
+      }
+    }
+  }
+}

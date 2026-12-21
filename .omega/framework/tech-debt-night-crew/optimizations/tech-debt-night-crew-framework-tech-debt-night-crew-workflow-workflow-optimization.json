@@ -1,0 +1,43 @@
+{
+  "agents": [
+    "../agents/tech-debt-night-crew.json"
+  ],
+  "candidates": [
+    {
+      "agents": [
+        "../agents/tech-debt-night-crew.json"
+      ],
+      "description": "Baseline candidate generated from a code-first Omega workflow.",
+      "id": "tech-debt-night-crew-workflow-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "tech-debt-night-crew-framework",
+            "role": "baseline",
+            "workflowId": "tech-debt-night-crew-workflow"
+          }
+        }
+      },
+      "workflow": "../workflows/tech-debt-night-crew-workflow.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "id": "tech-debt-night-crew-framework-tech-debt-night-crew-workflow-workflow-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "bundleId": "tech-debt-night-crew-framework",
+        "optimizer": "workflow",
+        "workflowId": "tech-debt-night-crew-workflow"
+      }
+    }
+  },
+  "workflowEvalSuites": [
+    "../workflow-evals/tech-debt-night-crew-framework-tech-debt-night-crew-workflow-workflow-eval.json"
+  ]
+}
