@@ -1,0 +1,17 @@
+<html><body style="background:#181818;color:#fafafa;font-family:sans-serif;"><h1>Night Shift Morning Report</h1><h2 style="color:#ff6666;">What Went Wrong / Rolled Back</h2><ul></ul><h2>Completed Fixes</h2><ul><li>AaKadGui_xx2wt1-SoSq: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.</li></ul><h2>Full Log</h2><pre>[2026-12-21T21:20:48.755Z] orchestrator: Night shift starting
+[2026-12-21T21:20:48.757Z] orchestrator: Cycle: running scout...
+[2026-12-21T21:20:49.005Z] scout: Starting Scout Agent
+[2026-12-21T21:20:50.653Z] scout: Fetched 3 issues.
+[2026-12-21T21:20:50.655Z] scout: Queued 3 PENDING issues in state.json
+[2026-12-21T21:20:50.678Z] orchestrator: scout.js exited with code 0
+[2026-12-21T21:20:50.680Z] orchestrator: Cycle: running fixer...
+[2026-12-21T21:20:50.757Z] fixer: Starting Fixer Agent
+[2026-12-21T21:20:50.759Z] fixer: Set AaKadGui_xx2wt1-SoSq IN_PROGRESS on branch nightshift/fix-AaKadGui_xx2wt1-SoSq
+[2026-12-21T21:20:50.899Z] fixer: Would invoke: tirion --prompt "Fix SonarQube BUG AaKadGui_xx2wt1-SoSq: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. at satwik-chaurasiya_tech-dept-night-crew:src/agents/auditor.js:88"
+[2026-12-21T21:20:51.761Z] fixer: Marked AaKadGui_xx2wt1-SoSq as VERIFIED.
+[2026-12-21T21:20:51.772Z] orchestrator: fixer.js exited with code 0
+[2026-12-21T21:20:51.773Z] orchestrator: Cycle: running auditor...
+[2026-12-21T21:20:51.940Z] auditor: Starting Auditor & Reporter Agent
+[2026-12-21T21:20:56.657Z] auditor: Committed and pushed fix for AaKadGui_xx2wt1-SoSq
+[2026-12-21T21:20:56.661Z] auditor: Set GITHUB_REPO_OWNER and GITHUB_REPO_NAME in .env to enable PR creation.
+</pre></body></html>
