@@ -1,10 +1,14 @@
 // Scout Agent: Queries SonarQube for open CODE_SMELL and BUG issues, prioritizes, and persists state.
 // Usage: node src/agents/scout.js
 
-const fs = require('fs');
-const path = require('path');
-const { default: axios } = require('axios');
-require('dotenv').config();
+import 'dotenv/config';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import axios from 'axios';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const statePath = path.join(__dirname, '../../runs/state.json');
 const logPath = path.join(__dirname, '../../runs/night-shift.log');
 
@@ -54,4 +58,7 @@ async function run() {
     process.exit(1);
   }
 }
-if (require.main === module) run();
+const isMain = import.meta.main ?? (process.argv[1] && path.resolve(process.argv[1]) === __filename);
+if (isMain) run();
+
+export { run };

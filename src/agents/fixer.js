@@ -1,10 +1,14 @@
 // Fixer Agent: Consumes state.json, applies fixes via Omega coding agent, test, and state updates
 // Usage: node src/agents/fixer.js
 
-const fs = require('fs');
-const path = require('path');
-require('dotenv').config();
-const { execSync } = require('child_process');
+import 'dotenv/config';
+import fs from 'fs';
+import path from 'path';
+import { execSync } from 'child_process';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const statePath = path.join(__dirname, '../../runs/state.json');
 const logPath = path.join(__dirname, '../../runs/night-shift.log');
 
@@ -60,4 +64,7 @@ async function run() {
     execSync(`git branch -D ${todo.branch}`);
   }
 }
-if (require.main === module) run();
+const isMain = import.meta.main ?? (process.argv[1] && path.resolve(process.argv[1]) === __filename);
+if (isMain) run();
+
+export { run };

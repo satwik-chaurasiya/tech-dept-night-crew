@@ -1,11 +1,16 @@
 // Auditor & Reporter Agent: Finalizes work, opens PRs, rolls back failures, generates dashboard, posts to Discord
 // Usage: node src/agents/auditor.js
 
-const fs = require('fs');
-const path = require('path');
-const { Octokit } = require('@octokit/rest');
-const { default: axios } = require('axios');
-require('dotenv').config();
+import 'dotenv/config';
+import fs from 'fs';
+import path from 'path';
+import { execSync } from 'child_process';
+import { fileURLToPath } from 'url';
+import { Octokit } from '@octokit/rest';
+import axios from 'axios';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const statePath = path.join(__dirname, '../../runs/state.json');
 const logPath = path.join(__dirname, '../../runs/night-shift.log');
 
@@ -52,7 +57,7 @@ async function run() {
     if (todo.status === 'VERIFIED') {
       // Commit, push branch, and open PR
       try {
-        require('child_process').execSync('git add . && git commit -m "Automated SonarQube fix for ' + todo.key + '" && git push origin ' + todo.branch);
+        execSync('git add . && git commit -m "Automated SonarQube fix for ' + todo.key + '" && git push origin ' + todo.branch);
         todo.status = 'DONE';
         writeStateSafe(state);
         log(`Committed and pushed fix for ${todo.key}`);
@@ -85,4 +90,7 @@ async function run() {
     log('Failed to generate report: ' + e.message);
   }
 }
-if (require.main === module) run();
+const isMain = import.meta.main ?? (process.argv[1] && path.resolve(process.argv[1]) === __filename);
+if (isMain) run();
+
+export { run, openDraftPr };
