@@ -91,6 +91,9 @@ async function run() {
   }
 }
 const isMain = import.meta.main ?? (process.argv[1] && path.resolve(process.argv[1]) === __filename);
-if (isMain) run();
+if (isMain) run().catch(e => {
+  log('Fatal error in auditor: ' + e.message);
+  process.exitCode = 1;
+});
 
 export { run, openDraftPr };
