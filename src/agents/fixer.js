@@ -51,7 +51,12 @@ async function run() {
     // Example: run tirion as coding agent for file/line (not implemented)
     log(`Would invoke: tirion --prompt "Fix SonarQube ${todo.type} ${todo.key}: ${todo.message} at ${todo.component}:${todo.line}"`);
     // Run tests
-    execSync('npm test');
+    // Securely find exact Node path and call npm in a child process (no reliance on untrusted PATH)
+    import { fileURLToPath } from 'url';
+    const child_process = require('child_process');
+    const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+    const npmPath = require('which').sync(npmCmd);
+    child_process.execFileSync(process.execPath, [npmPath, 'test'], { stdio: 'inherit' });
     todo.status = 'VERIFIED';
     writeStateSafe(state);
     log(`Marked ${todo.key} as VERIFIED.`);

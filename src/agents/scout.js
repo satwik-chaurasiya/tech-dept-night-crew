@@ -13,8 +13,12 @@ const statePath = path.join(__dirname, '../../runs/state.json');
 const logPath = path.join(__dirname, '../../runs/night-shift.log');
 
 // Utility: timestamped log
+// Sanitize any dynamic string for log injection risk
+function sanitize(v) {
+  return String(v).replace(/[\r\n\x00-\x1F\x7F-\x9F]+/g, ' ');
+}
 function log(msg) {
-  const line = `[${new Date().toISOString()}] scout: ${msg}\n`;
+  const line = `[${new Date().toISOString()}] scout: ${sanitize(msg)}\n`;
   fs.appendFileSync(logPath, line);
   console.log(line);
 }
