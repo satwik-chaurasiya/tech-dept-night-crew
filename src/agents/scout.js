@@ -9,8 +9,13 @@ const statePath = path.join(__dirname, '../../runs/state.json');
 const logPath = path.join(__dirname, '../../runs/night-shift.log');
 
 // Utility: timestamped log
+function sanitizeLogValue(value) {
+  // Remove newlines and control characters for log safety
+  return String(value).replace(/[\r\n]/g, ' ');
+}
 function log(msg) {
-  const line = `[${new Date().toISOString()}] scout: ${msg}\n`;
+  const sanitizedMsg = sanitizeLogValue(msg);
+  const line = `[${new Date().toISOString()}] scout: ${sanitizedMsg}\n`;
   fs.appendFileSync(logPath, line);
   console.log(line);
 }
@@ -54,4 +59,9 @@ async function run() {
     process.exit(1);
   }
 }
-if (require.main === module) run();
+if (require.main === module) {
+  run().catch(err => {
+    console.error('Unhandled error:', err);
+    process.exitCode = 1;
+  });
+}

@@ -85,4 +85,9 @@ async function run() {
     log('Failed to generate report: ' + e.message);
   }
 }
-if (require.main === module) run();
+if (require.main === module) {
+  run().catch(err => {
+    console.error('Unhandled error:', err);
+    process.exitCode = 1;
+  });
+}

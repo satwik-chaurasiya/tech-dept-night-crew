@@ -47,7 +47,17 @@ async function run() {
     // Example: run tirion as coding agent for file/line (not implemented)
     log(`Would invoke: tirion --prompt "Fix SonarQube ${todo.type} ${todo.key}: ${todo.message} at ${todo.component}:${todo.line}"`);
     // Run tests
-    execSync('npm test');
+    // Ensure 'npm' is invoked safely for test without relying on the PATH
+    const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+    const { spawnSync } = require('child_process');
+    const npmTest = spawnSync(npmCmd, ['test'], {
+      stdio: 'inherit',
+      shell: false,
+      env: { ...process.env, PATH: process.env.PATH }
+    });
+    if (npmTest.status !== 0) {
+      throw new Error('npm test failed');
+    }
     todo.status = 'VERIFIED';
     writeStateSafe(state);
     log(`Marked ${todo.key} as VERIFIED.`);
@@ -60,4 +70,9 @@ async function run() {
     execSync(`git branch -D ${todo.branch}`);
   }
 }
-if (require.main === module) run();
+if (require.main === module) {
+  run().catch(err => {
+    console.error('Unhandled error:', err);
+    process.exitCode = 1;
+  });
+}
